@@ -1,10 +1,6 @@
-/**
- * (protected) layout — wraps authenticated pages with AuthBootstrap.
- * Validates JWT on mount, redirects to /login if invalid,
- * runs periodic 5-min token check, and syncs logout across tabs.
- */
 import { AuthBootstrap } from '@/features/auth';
 import { FeatureSidebar } from '@/features/sidebar';
+import { AssistantWidget } from '@/features/assistant';
 
 export default function ProtectedLayout({
   children,
@@ -19,6 +15,7 @@ export default function ProtectedLayout({
           {children}
         </main>
       </div>
+      <AssistantWidget />
     </AuthBootstrap>
   );
 }

@@ -5,7 +5,6 @@ import {
   Heart, Leaf, Award, Users, Lightbulb, Shield,
   CheckCircle,
 } from 'lucide-react';
-import ChatWidget from '@/components/ChatWidget';
 
 export const metadata: Metadata = {
   title: 'About Us – Gamanalk',
@@ -267,7 +266,6 @@ export default function AboutUsPage() {
           </div>
         </div>
       </section>
-      <ChatWidget />
     </main>
   );
 }
