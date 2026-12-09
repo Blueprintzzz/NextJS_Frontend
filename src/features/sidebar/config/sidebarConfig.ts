@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Calendar, PlusCircle, Car, MapPin, Map, LayoutGrid, Package, Star, MessageSquare, ShieldCheck, UserCircle, LayoutDashboard, User, DollarSign, ClipboardList, Users, TrendingUp, Bell, ShoppingCart, Sparkles, Home, FileEdit } from 'lucide-react';
+import { Calendar, PlusCircle, Car, MapPin, Map, LayoutGrid, Package, Star, MessageSquare, ShieldCheck, UserCircle, LayoutDashboard, User, DollarSign, ClipboardList, Users, TrendingUp, Bell, ShoppingCart, Sparkles, Home, FileEdit, Bot } from 'lucide-react';
 
 export interface NavItem {
   label: string;
@@ -11,6 +11,13 @@ export interface NavGroup {
   label: string;
   items: NavItem[];
 }
+
+export const assistantGroup: NavGroup = {
+  label: 'AI Assistant',
+  items: [
+    { label: 'AI Travel Assistant', href: '/assistant', icon: Bot },
+  ],
+};
 
 export const touristGroup: NavGroup = {
   label: 'Tourist',
@@ -98,6 +105,6 @@ export const adminGroup: NavGroup = {
 
 // Full flat list — kept for any consumers that still import sidebarGroups
 export const sidebarGroups: NavGroup[] = [
-  touristGroup, driverGroup, bookingsGroup, packagesGroup,
+  assistantGroup, touristGroup, driverGroup, bookingsGroup, packagesGroup,
   driverVehiclesGroup, destinationsGroup, reviewsGroup, adminGroup,
 ];

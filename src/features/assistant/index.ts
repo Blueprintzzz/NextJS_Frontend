@@ -1,10 +1,12 @@
-export { AssistantWidget } from './components/AssistantWidget';
-export { useAssistant } from './hooks/useAssistant';
+export { AssistantWidget, ChatPanel } from './components/AssistantWidget';
+export { useAssistantChat } from './hooks/useAssistantChat';
+export { getConversations, getConversation, confirmAction, cancelAction } from './api/assistant.api';
 export type {
   AssistantCard,
-  AssistantRequest,
-  AssistantResponse,
   ChatMessage,
-  ConfirmCard,
-  ConfirmState,
+  ConfirmSummary,
+  ConversationSummary,
+  SseEvent,
+  CardKind,
+  ItineraryDay,
 } from './types/assistant.types';
