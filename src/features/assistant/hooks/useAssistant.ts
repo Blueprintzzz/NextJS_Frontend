@@ -145,6 +145,7 @@ export function useAssistant() {
 
   const confirmAction = useCallback(
     async (pendingId: string) => {
+      if (loading) return;
       updateLastAssistantConfirmState(pendingId, { status: 'confirmed' });
       setLoading(true);
       setError(null);
@@ -193,11 +194,12 @@ export function useAssistant() {
         setLoading(false);
       }
     },
-    [updateLastAssistantConfirmState, appendMessage, queryClient]
+    [loading, updateLastAssistantConfirmState, appendMessage, queryClient]
   );
 
   const cancelAction = useCallback(
     async (pendingId: string) => {
+      if (loading) return;
       updateLastAssistantConfirmState(pendingId, { status: 'cancelled' });
       setLoading(true);
       setError(null);
@@ -220,7 +222,7 @@ export function useAssistant() {
         setLoading(false);
       }
     },
-    [updateLastAssistantConfirmState, appendMessage]
+    [loading, updateLastAssistantConfirmState, appendMessage]
   );
 
   const abort = useCallback(() => {

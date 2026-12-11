@@ -244,9 +244,11 @@ function ErrorBanner({
 
 type Role = 'guest' | 'TOURIST' | 'DRIVER' | 'ADMIN';
 
+const CUSTOM_TRIP_MSG = 'Plan a custom trip';
+
 const STARTER_PROMPTS: Record<Role, string[]> = {
-  guest: ['Show me tour packages', 'Contact support'],
-  TOURIST: ['Plan a custom trip', 'My bookings', 'Check vehicle availability'],
+  guest: ['Show me tour packages', CUSTOM_TRIP_MSG, 'Contact support'],
+  TOURIST: [CUSTOM_TRIP_MSG, 'My bookings', 'Check vehicle availability'],
   DRIVER: ['Show available requests', 'My offers'],
   ADMIN: [],
 };
@@ -461,16 +463,6 @@ export function AssistantWidget() {
 
                 {/* Links */}
                 {msg.links && msg.links.length > 0 && <LinksRow links={msg.links} />}
-
-                {/* Manual page nudge for assistant messages */}
-                {msg.role === 'assistant' && (
-                  <p className="text-[10px] text-gray-400">
-                    Prefer the form?{' '}
-                    <Link href="/tours/customize" className="underline hover:text-gray-600">
-                      Use the manual page
-                    </Link>
-                  </p>
-                )}
               </div>
             ))}
 
